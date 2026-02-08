@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="محمد - مستشار التسويق البصري | متخصص في تصاميم السوشيال ميديا للمطاعم والكافيهات في صعيد مصر">
+    <meta name="keywords" content="تصميم جرافيك، مطاعم، كافيهات، صعيد مصر، تسويق بصري، سوشيال ميديا">
+    <meta name="author" content="محمد - ركن التصميم">
+    <title>ركن التصميم - مستشار التسويق البصري للمطاعم والكافيهات</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ========================================
+           المتغيرات العامة والألوان
+        ======================================== */
+        :root {
+            --primary-red: #C41E3A;
+            --primary-gold: #D4AF37;
+            --dark-brown: #2C1810;
+            --light-beige: #F5E6D3;
+            --cream: #FAF7F2;
+            --white: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --text-gray: #666666;
+            --shadow: rgba(44, 24, 16, 0.1);
+            --shadow-hover: rgba(44, 24, 16, 0.2);
+        }
+
+        /* ========================================
+           إعادة تعيين الأنماط الافتراضية
+        ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* ========================================
+           شريط التقدم
+        ======================================== */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-red), var(--primary-gold));
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+
+        /* ========================================
+           شريط التنقل
+        ======================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--white);
+            box-shadow: 0 2px 20px var(--shadow);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 30px var(--shadow-hover);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text h3 {
+            font-size: 1.3rem;
+            color: var(--primary-red);
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3);
+        }
+
+        .nav-btn:hover {
+            background: var(--dark-brown);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(196, 30, 58, 0.4);
+        }
+
+        /* ========================================
+           القسم الرئيسي (Hero)
+        ======================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--light-beige) 0%, var(--cream) 100%);
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23C41E3A" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,101.3C1248,85,1344,75,1392,69.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            color: var(--dark-brown);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text h1 .highlight {
+            color: var(--primary-red);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-text h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-gold);
+            border-radius: 2px;
+        }
+
+        .hero-text h2 {
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            font-weight: 400;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-text h2 strong {
+            color: var(--primary-red);
+            font-weight: 700;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 8px 25px rgba(196, 30, 58, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-brown);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(196, 30, 58, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-red);
+            padding: 1.2rem 3rem;
+            border: 2px solid var(--primary-red);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-red);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px var(--shadow-hover);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* ========================================
+           قسم المشكلة
+        ======================================== */
+        .section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-brown);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-gold);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 1.5rem auto 0;
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .problem-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: all 0.3s ease;
+            border-right: 5px solid var(--primary-red);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px var(--shadow-hover);
+        }
+
+        .problem-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .problem-card h3 {
+            font-size: 1.4rem;
+            color: var(--dark-brown);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .problem-card p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        /* ========================================
+           قسم الإحساس (Agitation)
+        ======================================== */
+        .agitation {
+            background: linear-gradient(135deg, var(--dark-brown) 0%, #1a0f0a 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .agitation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: var(--primary-red);
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        .agitation-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .agitation-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            font-weight: 900;
+        }
+
+        .agitation-list {
+            display: grid;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .agitation-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            border-right: 4px solid var(--primary-gold);
+            transition: all 0.3s ease;
+        }
+
+        .agitation-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(-10px);
+        }
+
+        .agitation-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* ========================================
+           قسم الحل (Solution)
+        ======================================== */
+        .solution {
+            background: var(--white);
+        }
+
+        .solution-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .solution-intro h3 {
+            font-size: 2rem;
+            color: var(--primary-red);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .solution-intro p {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, var(--light-beige) 0%, var(--cream) 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary-gold);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px var(--shadow-hover);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-red);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 8px 20px rgba(196, 30, 58, 0.3);
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            color: var(--dark-brown);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        /* ========================================
+           قسم نماذج الأعمال (Portfolio)
+        ======================================== */
+        .portfolio {
+            background: linear-gradient(135deg, var(--light-beige) 0%, var(--cream) 100%);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            gap: 4rem;
+        }
+
+        .project {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px var(--shadow);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-brown) 100%);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .project-header h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .project-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0;
+        }
+
+        .project-gallery img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-gallery img:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        /* ========================================
+           قسم كيف نشتغل (How It Works)
+        ======================================== */
+        .how-it-works {
+            background: var(--white);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step::after {
+            content: '→';
+            position: absolute;
+            top: 50px;
+            left: -50px;
+            font-size: 3rem;
+            color: var(--primary-gold);
+            opacity: 0.3;
+        }
+
+        .step:first-child::after {
+            display: none;
+        }
+
+        .step-number {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-gold) 100%);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.4);
+        }
+
+        .step h3 {
+            font-size: 1.6rem;
+            color: var(--dark-brown);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .step p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        /* ========================================
+           قسم قبل وبعد
+        ======================================== */
+        .before-after {
+            background: linear-gradient(135deg, var(--dark-brown) 0%, #1a0f0a 100%);
+            color: var(--white);
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .comparison-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .comparison-card.before {
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .comparison-card.after {
+            border: 3px solid var(--primary-gold);
+        }
+
+        .comparison-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .comparison-card ul {
+            list-style: none;
+        }
+
+        .comparison-card ul li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .comparison-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        /* ========================================
+           قسم الشهادات
+        ======================================== */
+        .testimonials {
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, var(--light-beige) 0%, var(--cream) 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 6rem;
+            color: var(--primary-gold);
+            opacity: 0.3;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-info h4 {
+            color: var(--dark-brown);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .author-info p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: var(--primary-gold);
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        /* ========================================
+           قسم CTA النهائي
+        ======================================== */
+        .final-cta {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-brown) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: var(--primary-gold);
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        .final-cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-cta h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+
+        .final-cta p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--primary-red);
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .guarantee {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .guarantee p {
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        /* ========================================
+           التذييل (Footer)
+        ======================================== */
+        .footer {
+            background: var(--dark-brown);
+            color: var(--white);
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-gold);
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo img {
+            height: 60px;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            padding: 0.8rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-info li i {
+            color: var(--primary-gold);
+            font-size: 1.2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.8;
+        }
+
+        /* ========================================
+           زر واتساب العائم
+        ======================================== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            z-index: 999;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            cursor: pointer;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.7);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            }
+            50% {
+                box-shadow: 0 4px 30px rgba(37, 211, 102, 0.8);
+            }
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 70px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--white);
+            color: var(--dark-brown);
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px var(--shadow);
+            white-space: nowrap;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+            right: 80px;
+        }
+
+        /* ========================================
+           Lightbox للصور
+        ======================================== */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 10px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--white);
+            color: var(--dark-brown);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            background: var(--primary-red);
+            color: var(--white);
+            transform: rotate(90deg);
+        }
+
+        /* ========================================
+           تأثيرات الظهور عند التمرير
+        ======================================== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========================================
+           Responsive للموبايل
+        ======================================== */
+        @media (max-width: 768px) {
+            html {
+                font-size: 14px;
+            }
+
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .logo-text h3 {
+                font-size: 1.1rem;
+            }
+
+            .logo-text p {
+                display: none;
+            }
+
+            .nav-btn {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-text h2 {
+                font-size: 1.2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .btn-primary, .btn-secondary {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .section {
+                padding: 4rem 0;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .section-title p {
+                font-size: 1rem;
+            }
+
+            .problems-grid,
+            .features-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .step::after {
+                display: none;
+            }
+
+            .project-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .final-cta h2 {
+                font-size: 2rem;
+            }
+
+            .final-cta p {
+                font-size: 1.1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .whatsapp-float {
+                bottom: 20px;
+                left: 20px;
+                width: 55px;
+                height: 55px;
+            }
+
+            .whatsapp-tooltip {
+                display: none;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 1.6rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+
+            .btn-primary, .btn-secondary, .btn-white {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التقدم -->
+    <div id="progress-bar"></div>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="https://www.genspark.ai/api/files/s/oTI8m4w8" alt="ركن التصميم">
+                <div class="logo-text">
+                    <h3>ركن التصميم</h3>
+                    <p>مستشار التسويق البصري</p>
+                </div>
+            </div>
+            <div class="nav-cta">
+                <a href="https://wa.me/2001553095511?text=مرحباً، أريد حجز استشارة مجانية" class="nav-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    احجز استشارة مجانية
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text fade-in">
+                    <h1>
+                        مطعمك مش بيجيب عملاء رغم إن <span class="highlight">الأكل عندك تحفة؟</span> 🔥
+                    </h1>
+                    <h2>
+                        أنا <strong>محمد - مستشار التسويق البصري</strong><br>
+                        بحوّل مطعمك لبراند الناس تتكلم عنه ✨
+                    </h2>
+                    <div class="hero-buttons">
+                        <a href="https://wa.me/2001553095511?text=مرحباً محمد، أريد حجز استشارة مجانية لمطعمي" class="btn-primary" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                            احجز استشارتك المجانية الآن
+                        </a>
+                        <a href="#portfolio" class="btn-secondary">
+                            <i class="fas fa-images"></i>
+                            شوف أعمالنا
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image fade-in">
+                    <img src="https://www.genspark.ai/api/files/s/oTI8m4w8" alt="ركن التصميم - تصاميم احترافية">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المشكلة -->
+    <section class="section" id="problem">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>المشكلة اللي بتواجهك كل يوم... 😔</h2>
+                <p>أصحاب المطاعم والكافيهات بيعانوا من نفس المشاكل</p>
+            </div>
+            <div class="problems-grid">
+                <div class="problem-card fade-in">
+                    <div class="problem-icon">📉</div>
+                    <h3>البوستات مش بتجيب عملاء</h3>
+                    <p>بتنزّل بوستات كتير بس مفيش تفاعل ولا Engagement... والعملاء مش بييجوا</p>
+                </div>
+                <div class="problem-card fade-in">
+                    <div class="problem-icon">📱</div>
+                    <h3>الأكل كويس بس مش واصل</h3>
+                    <p>الأكل عندك تحفة والطعم ممتاز... بس الصور والتصاميم مش بتوصّل الإحساس ده للناس</p>
+                </div>
+                <div class="problem-card fade-in">
+                    <div class="problem-icon">🏠</div>
+                    <h3>المكان فخم بس مش باين</h3>
+                    <p>استثمرت في ديكور وأثاث فخم... لكن ده مش واضح في تسويقك على السوشيال ميديا</p>
+                </div>
+                <div class="problem-card fade-in">
+                    <div class="problem-icon">📋</div>
+                    <h3>المنيو مش تسويقي</h3>
+                    <p>المنيو بتاعك مجرد رص أصناف وأسعار... مش مصمم بطريقة تسويقية تخلي العميل يطلب أكتر</p>
+                </div>
+                <div class="problem-card fade-in">
+                    <div class="problem-icon">🎨</div>
+                    <h3>مفيش هوية موحدة</h3>
+                    <p>كل بوست بألوان وستايل مختلف... العميل مش حاسس باحترافية ولا تنظيم</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الإحساس -->
+    <section class="section agitation">
+        <div class="container">
+            <div class="agitation-content">
+                <h2 class="fade-in">وتحس إن... 💔</h2>
+                <div class="agitation-list">
+                    <div class="agitation-item fade-in">
+                        <h3><span>😰</span> بتصرف على الإعلانات... بس النتيجة صفر</h3>
+                        <p>كل يوم بتدفع فلوس في إعلانات فيسبوك وإنستجرام... لكن مفيش عملاء فعليين بييجوا</p>
+                    </div>
+                    <div class="agitation-item fade-in">
+                        <h3><span>😞</span> منافسينك شغالين... وإنت واقف مكانك</h3>
+                        <p>بتشوف المطاعم التانية بتكبر وتفتح فروع جديدة... وإنت حاسس إنك واقف في مكانك</p>
+                    </div>
+                    <div class="agitation-item fade-in">
+                        <h3><span>😔</span> العميل بيشوف بوستاتك ويعدّي... مش لاقي حاجة تشده</h3>
+                        <p>التصاميم العادية والصور الباهتة بتخلي العميل يسكرول بسرعة ويروح لحد تاني</p>
+                    </div>
+                    <div class="agitation-item fade-in">
+                        <h3><span>🔻</span> حاسس إن مجهودك ضايع... والفلوس بتتصرف على الفاضي</h3>
+                        <p>كل المجهود والوقت والفلوس اللي بتصرفها في التسويق... مش بتجيب النتيجة المطلوبة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الحل -->
+    <section class="section solution" id="solution">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>الحل في إيدك دلوقتي! ✨</h2>
+            </div>
+            <div class="solution-intro fade-in">
+                <h3>أنا محمد - مستشار التسويق البصري</h3>
+                <p>متخصص في تصاميم السوشيال ميديا للمطاعم والكافيهات في صعيد مصر<br>
+                <strong>بحوّل مطعمك من "عادي" لـ"لازم أجربه!" 🔥</strong></p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>بشتغل على نفسية العميل</h3>
+                    <p>مش بس تصميم... بتعامل مع <strong>اللاوعي</strong> اللي هو المسؤول الحقيقي عن قرار الشراء. كل تصميم مدروس نفسياً عشان يدفع العميل للطلب.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>متخصص في المطاعم</h3>
+                    <p>مش مجرد مصمم عام... أنا <strong>فاهم صناعة الـFood & Beverage</strong> من جواها. عارف إيه اللي بيشد العميل وإيه اللي بيخليه يطلب.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>استشارات تسويقية</h3>
+                    <p>مش بس تصميم... بقدملك <strong>استراتيجية تسويقية كاملة</strong> تخلي مطعمك يبيع فعلاً. من المنيو للبوستات لخطة المحتوى.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>فاهم جمهورك</h3>
+                    <p>من <strong>صعيد مصر</strong> وعارف سلوك العميل المحلي كويس جداً. فاهم ثقافة المنطقة وإيه اللي بيشد الناس هنا.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم نماذج الأعمال -->
+    <section class="section portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>شوف بنفسك... مشاريع حولناها لبراندات قوية 💪</h2>
+                <p>نماذج من أعمالنا مع مطاعم وكافيهات في صعيد مصر</p>
+            </div>
+
+            <div class="portfolio-grid">
+                <!-- مشروع شيش وعيش -->
+                <div class="project fade-in">
+                    <div class="project-header">
+                        <h3>🍖 شيش وعيش</h3>
+                        <p>مطعم مشويات في قنا - هوية بصرية كاملة + إدارة محتوى</p>
+                    </div>
+                    <div class="project-gallery">
+                        <img src="https://www.genspark.ai/api/files/s/DPrrpNd4" alt="شيش وعيش - لوجو" class="gallery-img">
+                        <img src="https://www.genspark.ai/api/files/s/6iDBt2Rj" alt="شيش وعيش - منيو" class="gallery-img">
+                        <img src="https://www.genspark.ai/api/files/s/WUcEtpap" alt="شيش وعيش - كومبو" class="gallery-img">
+                        <img src="https://www.genspark.ai/api/files/s/ggQmaRHc" alt="شيش وعيش - بوست" class="gallery-img">
+                    </div>
+                </div>
+
+                <!-- مشروع بشاميل -->
+                <div class="project fade-in">
+                    <div class="project-header">
+                        <h3>🍝 بشاميل</h3>
+                        <p>كافيه وباستا في أسيوط - تصاميم راقية تعكس الفخامة</p>
+                    </div>
+                    <div class="project-gallery">
+                        <img src="https://www.genspark.ai/api/files/s/GXkR929n" alt="بشاميل - باستا" class="gallery-img">
+                        <img src="https://www.genspark.ai/api/files/s/82YfBGX8" alt="بشاميل - مسكوت" class="gallery-img">
+                        <img src="https://www.genspark.ai/api/files/s/nOX69gzF" alt="بشاميل - تشيكن" class="gallery-img">
+                    </div>
+                </div>
+
+                <!-- مشروع ذوق الصعيد -->
+                <div class="project fade-in">
+                    <div class="project-header">
+                        <h3>🐟 ذوق الصعيد</h3>
+                        <p>مطعم أسماك على النيل - تصاميم تفتح النفس للأكل</p>
+                    </div>
+                    <div class="project-gallery">
+                        <img src="https://www.genspark.ai/api/files/s/SECFLrxW" alt="ذوق الصعيد - سمك ضيف" class="gallery-img">
+                        <img src="https://www.genspark.ai/api/files/s/iaUL9837" alt="ذوق الصعيد - سمك جراب" class="gallery-img">
+                        <img src="https://www.genspark.ai/api/files/s/CogVDd4J" alt="ذوق الصعيد - سمك مكتل" class="gallery-img">
+                    </div>
+                </div>
+
+                <!-- مشروع المنجز -->
+                <div class="project fade-in">
+                    <div class="project-header">
+                        <h3>🍔 المنجز</h3>
+                        <p>كشك سندوتشات سريعة - تصاميم عصرية تجذب الشباب</p>
+                    </div>
+                    <div class="project-gallery">
+                        <img src="https://www.genspark.ai/api/files/s/wnC6jSaB" alt="المنجز - برجر" class="gallery-img">
+                        <img src="https://www.genspark.ai/api/files/s/l8Vgh0r8" alt="المنجز - كريب" class="gallery-img">
+                        <img src="https://www.genspark.ai/api/files/s/ssxC50pJ" alt="المنجز - بوكس" class="gallery-img">
+                        <img src="https://www.genspark.ai/api/files/s/SIIBtQ3v" alt="المنجز - كريب منجز" class="gallery-img">
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="https://wa.me/2001553095511?text=مرحباً، شفت أعمالكم وعايز أعرف أكتر عن الخدمات" class="btn-primary" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    عايز نفس النتائج دي لمطعمي!
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم كيف نشتغل -->
+    <section class="section how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>إزاي هنحول مطعمك لبراند؟ 🎯</h2>
+                <p>3 خطوات بسيطة توصّلك للنجاح</p>
+            </div>
+            <div class="steps">
+                <div class="step fade-in">
+                    <div class="step-number">1</div>
+                    <h3>استشارة تشخيصية مجانية</h3>
+                    <p>نفهم مشاكلك الحقيقية ونحلل وضعك الحالي... نشوف إيه اللي ناقص ومين المنافسين وإزاي نتميز عنهم</p>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">2</div>
+                    <h3>نحدد العلاج المناسب</h3>
+                    <p>نقترح الحلول والاستراتيجية التسويقية الأنسب لمطعمك... هل محتاج هوية بصرية كاملة؟ إدارة محتوى؟ ولّا تصاميم فقط؟</p>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">3</div>
+                    <h3>باقة مخصصة ليك</h3>
+                    <p>نبدأ الشغل بباقة مخصصة تماماً لاحتياجاتك... تصاميم + هوية بصرية + خطة محتوى + استشارات تسويقية متكاملة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم قبل وبعد -->
+    <section class="section before-after">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>شوف الفرق بنفسك... قبل وبعد 📊</h2>
+                <p>دراسة حالة: مطعم شيش وعيش</p>
+            </div>
+            <div class="comparison">
+                <div class="comparison-card before fade-in">
+                    <h3><i class="fas fa-times-circle"></i> قبل</h3>
+                    <ul>
+                        <li><i class="fas fa-minus-circle"></i> تصاميم عادية وغير احترافية</li>
+                        <li><i class="fas fa-minus-circle"></i> مفيش هوية بصرية موحدة</li>
+                        <li><i class="fas fa-minus-circle"></i> Engagement ضعيف جداً (أقل من 50 تفاعل)</li>
+                        <li><i class="fas fa-minus-circle"></i> الطلبات محدودة ومفيش نمو</li>
+                        <li><i class="fas fa-minus-circle"></i> المنيو مش بيبيع... مجرد قائمة أسعار</li>
+                    </ul>
+                </div>
+                <div class="comparison-card after fade-in">
+                    <h3><i class="fas fa-check-circle"></i> بعد</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> هوية بصرية قوية ومميزة</li>
+                        <li><i class="fas fa-check-circle"></i> تصاميم احترافية تشد العين</li>
+                        <li><i class="fas fa-check-circle"></i> زيادة في التفاعل بنسبة 300%</li>
+                        <li><i class="fas fa-check-circle"></i> زيادة في الطلبات والعملاء الجدد</li>
+                        <li><i class="fas fa-check-circle"></i> المنيو بقى أداة تسويقية فعّالة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الشهادات -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>عملاء راضين عن شغلنا ⭐</h2>
+                <p>شوف إيه اللي قالوه عننا</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <p class="testimonial-text">
+                        محمد فهم مشكلتي من أول جلسة... التصاميم بقت تبيع فعلاً والعملاء بقوا يسألوا عننا أكتر. الراجل ده مش مصمم عادي، ده مستشار تسويق حقيقي!
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>أحمد محمود</h4>
+                            <p>صاحب مطعم شيش وعيش، قنا</p>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <p class="testimonial-text">
+                        بصراحة الشغل مع محمد كان مختلف تماماً... مش بس عملنا تصاميم حلوة، ده عملنا استراتيجية كاملة. زودنا الطلبات بشكل ملحوظ ومبيعاتنا اتحسنت كتير.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>كريم سعيد</h4>
+                            <p>صاحب كافيه بشاميل، أسيوط</p>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <p class="testimonial-text">
+                        أحسن قرار اتخذته كان إني اتعاقدت مع محمد... المطعم بقى ليه هوية واضحة والناس بقت تعرفنا من التصميم. شغل احترافي جداً وفهم عميق للتسويق.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>مصطفى حسن</h4>
+                            <p>صاحب مطعم ذوق الصعيد، الأقصر</p>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم CTA النهائي -->
+    <section class="final-cta">
+        <div class="container">
+            <div class="final-cta-content fade-in">
+                <h2>جاهز تحول مطعمك لبراند يتكلم عن نفسه؟ 🚀</h2>
+                <p>احجز استشارتك المجانية دلوقتي... وخلينا نشوف إزاي نحول مطعمك من "عادي" لـ"استثنائي"!</p>
+                <div class="cta-buttons">
+                    <a href="https:/
